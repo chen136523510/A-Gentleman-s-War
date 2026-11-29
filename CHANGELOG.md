@@ -4,6 +4,27 @@
 
 ---
 
+## 2026-11-29 黑机晚 · L2 装饰底图（零虚空）+ L3 战场布局 v2 重做（参考 RTK12）
+
+- **L2 装饰底图（院长令：玩家窗口=矩形，零虚空）**：城区板外四向 72 格装饰板（总 240×240）——边缘地形延展+山簇 value noise+高速路带（黄虚线/路肩）+3D 山体/树/车流；**人造地形不外延**（防"城市地毯"）；方向标记实验定案纹理映射（北=左上边/深圳湾右下=真实地理一致）。
+- **L3 战场布局 v2（院长令：参考 RTK12 战斗场景，消"足球场感"）**：阶梯山块（3 层色阶）/林地树群/高墙 2.4+垛口/门楼塔/本阵城砦+旗/攻守大本营营地/3×3 部队方阵（攻蓝守红，RTK12 蓝=自军惯例）；**城战模板城内程序化街区建筑群**（避足球场空城）；修 coastal 攻营/布点出界落海；底板土黄斑噪纹理+枯草黄绿基色。
+- **RTK12 三级参考图归档**：`local/art-ref/rtk12/`（L1-地块与阵营填色/L2-城内视图UI/L3-战斗场景布局）——版权截图不入公开仓，路径在文档登记。
+- **L1 批评登记（院长：阵营填色不跟地块）**：L1 地块=贴真实地理的不规则边界+填色一致，归 R-070 v3 L1 真实地理描线专项（Unity L1 地块填色层待做）。
+- 回归：编译 0 error；L2SelfTest PASS×2；stale=0。
+
+---
+
+## 2026-11-29 黑机 · L2 等距重做 P0~P2 + L3 战场模板池 P0（基调先行，等院长目检）
+
+- **L2 等距 2.5D 重做（R-071 · B 方案施工单）**：`L2CityView` 渲染层重写——①等距正交相机（默认 az45°/el30°、俯角活动 25°~50°、滚轮缩放正交 size、V 键复位全图；删透视视锥约束/裙边/雾）②地形板=map.json tiles → 运行时色板纹理（96² 格×8px+格线；删卫星航拍底图依赖）③**建筑=程序化体块**（MakeBlockBuilding：三面光照=顶/±Z/±X 三 submesh 固定色+窗带纹理缓存（低频 Bilinear）+落地影+屋顶设备；category→色板/高度表+hash 扰动；删 149 写实 prefab 引用，`L2ArtCatalog` 冻结保留供摄影棚评审）④walls 字段渲染（低矮墙体+门楼，展示件不承载战斗）⑤landmarks 公园渲染⑥建造链路体块化（工地蓝图 ghost/完工动画/`InstantiateFallbackBox` 全走体块）。**Controller/UI 零改动**（射线交互与相机投影解耦）。
+- **L3 战场模板池 P0（M1 前置施工单）**：`Assets/_Project/Data/L3/battlefields.json` 6 张参数化模板（plains/hill/coastal/river×city + plains/hill field）+ `L3BattlefieldData`（模型/加载器/`Resolve(terrainType,kind)`）+ `L3BattlefieldBuilder`（程序化展开：城战=墙圈四段四门+本阵/南门北门/兵法阵+守 4 攻 6 布点+梯子吸附点；野战=两端对峙；coastal=南墙贴岸/攻方海上登陆点）+ `AgwL3Menu`（编辑器预览+`L3ShotBatch` 批量出图）。全确定性展开（无随机）。
+- **L2MapData 增 `walls` 字段**（`L2WallSegment`：from/to/gates；11-28 schema 落运行时模型）。
+- **出图**：`tmp/l2-3d-shots/`（overview+cityhall×3+construction-site）+ `tmp/l3-tpl-shots/`×6；`AgwL2Menu.L2ShotBatch` 近景段正交适配（size 控制）。
+- **回归**：编译 0 error；L2SelfTest **PASS**（第 4 回合建成 commercial@30,52，At 落 BuildingState）。
+- **已知事项**：深圳南墙坐标落海中（11-28 草案坐标待院长调，渲染按数据忠实呈现）；教学盘深圳 L3 默认模板=tpl_coastal_city（cities.json coastal=true）。
+
+---
+
 ## 2026-11-29 · 院长裁 L2/L3 拆开（B 方案）+ 文档全量口径清理
 
 - **L2/L3 拆开裁决（院长裁 B 方案）**：表现各自为战+数据单向流动——L2 回归经营尺度；战斗=L3 独立会战图，参数化战场模板池 6~10 张；BattleContext 开战快照单向注入（L2→L3），双向挂二期。权威源=`docs/06-设计/00-总纲/L2L3关联性讨论.md` v2.0。
