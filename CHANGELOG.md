@@ -2,6 +2,26 @@
 
 > 架构级+里程碑记录，倒序排列。逐轮设计流水见 `docs/06-设计/changelog.md`。
 
+## 2026-11-30 黑机 · L1 换底图实装（R-070 v3 渲染路线，教学盘生效）
+
+- **Unity 换底图完成**：`L1MapBuilder.LoadTerrainSprite()` 加载 `StreamingAssets/Map/l1-terrain-<mapId>.png`（生成器 `--terrain-out` 程序化地形 2560×1440）替换旧烘焙底图（缺失回退）；新增 `L1RegionLayer`（每阵营白色遮罩 PNG `*-fac-<faction>.png` + 描边 `*-outline.png` → SpriteRenderer color tint 上色，`SetRegionColor` 占领变色零重建）+ `L1CityIconLayer`（旧城盘烘在底图里，新底图运行时画 `Art/Cities` 48 世界单位城图+程序化落影）。
+- **城位口径切换**：`map.pureProjection=true` 全链路（MapDefinition/L1World/L1City.Anchor）——城位=`Proj(lon,lat)` 纯投影，不叠 dx/dy（旧底图手工补偿作废），教学盘 14 城与新城块/新底图对齐。
+- **实证记录**：MeshRenderer + URP Unlit 透明材质在 URP 2D Renderer 下不渲染（出图为空）→ 弃 Mesh 方案，改 Sprite 遮罩 tint（2D Renderer 原生兼容）；URP 线性空间混合偏亮 → 遮罩 α=0.5 视觉等效离线 0.6。
+- **配套**：生成器 `--sprite-out`（2× 超采样遮罩/描边）与 `--mask-out`（FogGrid 地形掩码 1280×720）；`map.terrainMask` 指向 `terrain-mask-<mapId>.png`；`AgwDataBuild.SyncCityIcons` 构建时同步城图到 StreamingAssets（git 忽略）。
+- **五令修正（同日）**：辖区遮罩/描边按陆地掩码裁剪（**海洋不覆盖**）+ 城市主体色块保留、其余留空（教学盘回退限距 2.0，荒野=地形底图）。**标注轮校准**：限距基准可选 `other_faction`、显式 `regionRadii`、澳洲三城覆盖全澳、playArea.xMin=-700（视野左界右移）。**八令（七令澄清）：用更多城市铺满地图**——`cities.json` 新增 69 背景城（decorative，按地域归属、含东南亚/南亚/中亚/蒙古/俄远东/澳新，共计 83 城），Voronoi 地块=正常城市大小、玩家所见地块全部展示、海洋不覆盖；背景城分流 `L1Data.DecorCities` 不进玩法，L1CityIconLayer 画程序化小城点；教学局口径=L1 只作展示（L2 深圳/L3 台北）、不考虑自然增长。- **出图**：`tmp/l1-region-shots/teaching.png`（全图）/`teaching-mid.png`（中景：城盘+落影+跨海航线+白描边+地形透出）；出图工具 `AgwL1RegionMenu`。**遗留**：运行时 Play 验证/打包 exe 自检/复苏剧本切换接线/城盘美术定版/探索雾新掩码验证（施工单 §六）。
+
+---
+
+## 2026-11-30 黑机 · L1 填色重构数据侧 P0（复苏 16 城辖区几何+预览出图）
+
+- **复苏副本数据骨架落库（Unity 侧首批）**：`cities-revival.json`（16 城真实经纬+城对归属+L3 地形签名注记，玩法数值不编造）、`factions-revival.json`（rb1~rb8 占位名/色——复苏=玩家填国名选色/AI 随机池）、`links-revival.json`（连通调研 v4 邻接 29 边）、`scenario-revival.json`（mapId=revival-china/8 阵营各 2 城/三胜利 overrides/无空城）、`maps/revival-china.json`（投影 scale=3000/stretchX=1.0/center(115,33)、world 2560×1440、regionInsetRatio=0/regionRadiusRatio=2.0、playArea 藏出西部、场景纯色/色罩 0.6/描边 4.0 全数据化）。全部配 .meta。
+- **院长四令落地（11-30 黑机窗口）**：①**交通线只画跨海**——陆路边不画，视觉接壤即表达连通（生成器过滤 `type=land`）；②**辖区完整接壤、保留原城市区域**——城市间=完整 Voronoi 接壤（0 内缩、无荒野缝），只裁朝无邻城方向的无限延伸（限距=2×最近邻城距）；③**叠加画风优化**——生成器 `--style terrain` 程序化地形层（森林斑块+山脊+雪线，海面静态纯色）+色罩 0.6 叠加（占位画风，后续可换美术底图）；④**教学盘同管线改造**——east-asia 扩同套参数，产物 `Data/geo-regions/east-asia.json`（14 城/4 阵营，澳洲板块变换沿用）+ 预览。
+- **离线辖区生成器** `tools/l1regions/gen-regions.py`：Voronoi 半平面裁剪（凸多边形）→凸包清理→限距（直边）→色罩/白描边/场景/地形画风层（`--style flat|terrain`）/仅跨海连线/名签；产物 `Data/geo-regions/revival-china.json`（16 城）+ `Data/geo-regions/east-asia.json`（教学盘 14 城），运行时可直读。
+- **关键架构发现（新路线口径）**：旧烘焙底图与 geo-coastlines 纯投影不一致（地形掩码 IoU=0.445，底图为魔改图）；旧城位含 dx/dy 手工补偿 350~700px，与真实经纬错位。施工单 v3 口径=真实经纬 → **新渲染层用 `Proj(lon,lat)` 纯投影，dx/dy 不入新路线**；教学盘 L1 切新路线需整体重校城位=独立批次，**首图=复苏 16 城**。
+- **预览与待裁**：`tmp/l1fill-v8.png` 复苏全图 + `l1fill-teaching2.png` 教学盘全图 + `l1fill-v8-both.png` 双图对比；画风=程序化地形层（占位）+色罩 0.6+白描边，海面静态纯色。待裁=画风层（程序化/美术底图/扁平）/外围限距（2.0/3.0/不限）/教学盘跨海线保留范围/海面/海岸线描边（施工单 §六）。
+
+---
+
 ## 2026-11-30 白机三轮 · L1 地图构造初步完成（填色流派+辖区模型+16 城布局收官）
 
 - **L1 填色定稿（院长两轮验收）**：色罩流派=**C RTK12 高饱和色罩+白描边**（0.6/2.5px，三流派原型对比）；辖区=**Voronoi 色块原版**（「原有色块已够完善」——手绘省份多边形方案作废，教训：视觉拿不准就保持原样/最小改动，不做烘焙级效果）；**四城平行内缩**（银川/兰州/成都/重庆 insetPoly 直边收缩——圆弧裁剪弧线尖角弃用，西部地块过大）+收缩外=**场景纯色**（浅绿森林原野，不烘焙纹理）+图幅聚焦城市主体（RTK12 L1 布局）；成渝对色改金黄 #c9a227 与兰银玫红区分。原型=tmp/revival-map.html，落[施工单-L1填色重构](docs/04-技术笔记/施工单-L1填色重构-2026-11-30.md)。
