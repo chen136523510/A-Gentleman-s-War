@@ -1,0 +1,46 @@
+- generic [ref=f7e2]:
+  - heading "复苏副本 · 16 城地图(初版 v0.4)" [level=1] [ref=f7e3]
+  - generic [ref=f7e4]: 8 阵营各 2 城(八足鼎立) · 29 条邻接(辖区接壤=必通;不接壤不通——西安-南京陕西江苏不接壤删) · 无飞城 · 度≤6 — 2026-11-30 接壤原则定稿
+  - img [ref=f7e5]:
+    - generic [ref=f7e41]: 哈尔滨
+    - generic [ref=f7e42]: 雪原+冻河+林地
+    - generic [ref=f7e44]: 沈阳
+    - generic [ref=f7e45]: 雪原平原+铁路
+    - generic [ref=f7e47]: 北京
+    - generic [ref=f7e48]: 平原+关隘
+    - generic [ref=f7e50]: 呼和浩特
+    - generic [ref=f7e51]: 草原+阴山
+    - generic [ref=f7e53]: 太原
+    - generic [ref=f7e54]: 谷地+关隘
+    - generic [ref=f7e56]: 西安
+    - generic [ref=f7e57]: 平原+塬+关隘
+    - generic [ref=f7e59]: 兰州
+    - generic [ref=f7e60]: 河谷+桥梁
+    - generic [ref=f7e62]: 银川
+    - generic [ref=f7e63]: 灌区+贺兰山+戈壁
+    - generic [ref=f7e65]: 上海
+    - generic [ref=f7e66]: 水网+桥梁+滩涂
+    - generic [ref=f7e68]: 南京
+    - generic [ref=f7e69]: 大江+丘陵+古都
+    - generic [ref=f7e71]: 福州
+    - generic [ref=f7e72]: 丘陵+江海
+    - generic [ref=f7e74]: 深圳
+    - generic [ref=f7e75]: 滨海+丘陵(教学局复用)
+    - generic [ref=f7e77]: 郑州
+    - generic [ref=f7e78]: 中原平原+黄河
+    - generic [ref=f7e80]: 长沙
+    - generic [ref=f7e81]: 江防+岳麓高地
+    - generic [ref=f7e83]: 成都
+    - generic [ref=f7e84]: 平原+水渠网
+    - generic [ref=f7e86]: 重庆
+    - generic [ref=f7e87]: 山城台地+两江
+  - generic [ref=f7e88]:
+    - generic [ref=f7e89]: 沈阳+哈尔滨
+    - generic [ref=f7e91]: 北京+呼和浩特
+    - generic [ref=f7e93]: 西安+太原
+    - generic [ref=f7e95]: 兰州+银川
+    - generic [ref=f7e97]: 成都+重庆
+    - generic [ref=f7e99]: 郑州+长沙
+    - generic [ref=f7e101]: 上海+南京
+    - generic [ref=f7e103]: 福州+深圳
+  - generic [ref=f7e105]: 城对同色 = 同一阵营两城(地理相邻) · 灰线 = 邻接道路(可断) · 双圈 = 度 1 边陲城 · 小字 = L3 地形签名 原则:不接壤就不通,接壤了就必通(边=行政辖区接壤,铁路只是风味注记);海=不可交互不产生接壤。

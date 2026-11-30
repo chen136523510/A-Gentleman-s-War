@@ -1,0 +1,46 @@
+- generic [ref=f6e2]:
+  - heading "复苏副本 · 16 城地图(初版 v0.3)" [level=1] [ref=f6e3]
+  - generic [ref=f6e4]: 8 阵营各 2 城(八足鼎立) · 21 条邻接(真实铁路,含西安-南京宁西线) · 无飞城 · 度 1=边陲(哈尔滨) — 2026-11-30 三轮换城定稿
+  - img [ref=f6e5]:
+    - generic [ref=f6e33]: 哈尔滨
+    - generic [ref=f6e34]: 雪原+冻河+林地
+    - generic [ref=f6e36]: 沈阳
+    - generic [ref=f6e37]: 雪原平原+铁路
+    - generic [ref=f6e39]: 北京
+    - generic [ref=f6e40]: 平原+关隘
+    - generic [ref=f6e42]: 呼和浩特
+    - generic [ref=f6e43]: 草原+阴山
+    - generic [ref=f6e45]: 太原
+    - generic [ref=f6e46]: 谷地+关隘
+    - generic [ref=f6e48]: 西安
+    - generic [ref=f6e49]: 平原+塬+关隘
+    - generic [ref=f6e51]: 兰州
+    - generic [ref=f6e52]: 河谷+桥梁
+    - generic [ref=f6e54]: 银川
+    - generic [ref=f6e55]: 灌区+贺兰山+戈壁
+    - generic [ref=f6e57]: 上海
+    - generic [ref=f6e58]: 水网+桥梁+滩涂
+    - generic [ref=f6e60]: 南京
+    - generic [ref=f6e61]: 大江+丘陵+古都
+    - generic [ref=f6e63]: 福州
+    - generic [ref=f6e64]: 丘陵+江海
+    - generic [ref=f6e66]: 深圳
+    - generic [ref=f6e67]: 滨海+丘陵(教学局复用)
+    - generic [ref=f6e69]: 郑州
+    - generic [ref=f6e70]: 中原平原+黄河
+    - generic [ref=f6e72]: 长沙
+    - generic [ref=f6e73]: 江防+岳麓高地
+    - generic [ref=f6e75]: 成都
+    - generic [ref=f6e76]: 平原+水渠网
+    - generic [ref=f6e78]: 重庆
+    - generic [ref=f6e79]: 山城台地+两江
+  - generic [ref=f6e80]:
+    - generic [ref=f6e81]: 沈阳+哈尔滨
+    - generic [ref=f6e83]: 北京+呼和浩特
+    - generic [ref=f6e85]: 西安+太原
+    - generic [ref=f6e87]: 兰州+银川
+    - generic [ref=f6e89]: 成都+重庆
+    - generic [ref=f6e91]: 郑州+长沙
+    - generic [ref=f6e93]: 上海+南京
+    - generic [ref=f6e95]: 福州+深圳
+  - generic [ref=f6e97]: 城对同色 = 同一阵营两城(地理相邻) · 灰线 = 邻接道路(可断) · 双圈 = 度 1 边陲城 · 小字 = L3 地形签名 换城:广州→深圳(教学局复用)/乌鲁木齐→银川/昆明→南京/武汉→郑州(铁路心脏接枢纽+解西安东南出口);首轮:郑州→呼和浩特。

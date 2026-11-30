@@ -1,0 +1,53 @@
+- generic [ref=f1e2]:
+  - heading "复苏副本 · 16 城地图 · 辖区优化版(参考 RTK12 L1 布局)" [level=1] [ref=f1e3]
+  - generic [ref=f1e4]: 辖区=真实省份近似(城对同色) · 无主区=场景填充(雪山/森林/戈壁) · 图幅聚焦城市主体(西部藏出视角) · 29 条邻接(辖区接壤=必通)
+  - generic [ref=f1e5]:
+    - text: "流派:"
+    - button "无填色" [ref=f1e6] [cursor=pointer]
+    - button "A 纯色罩" [ref=f1e7] [cursor=pointer]
+    - button "B 色罩+白描边" [ref=f1e8] [cursor=pointer]
+    - button "C RTK12 高饱和+白描边" [ref=f1e9] [cursor=pointer]
+  - img [ref=f1e10]:
+    - generic [ref=f1e66]: 哈尔滨
+    - generic [ref=f1e67]: 雪原+冻河+林地
+    - generic [ref=f1e69]: 沈阳
+    - generic [ref=f1e70]: 雪原平原+铁路
+    - generic [ref=f1e72]: 北京
+    - generic [ref=f1e73]: 平原+关隘
+    - generic [ref=f1e75]: 呼和浩特
+    - generic [ref=f1e76]: 草原+阴山
+    - generic [ref=f1e78]: 太原
+    - generic [ref=f1e79]: 谷地+关隘
+    - generic [ref=f1e81]: 西安
+    - generic [ref=f1e82]: 平原+塬+关隘
+    - generic [ref=f1e84]: 兰州
+    - generic [ref=f1e85]: 河谷+桥梁
+    - generic [ref=f1e87]: 银川
+    - generic [ref=f1e88]: 灌区+贺兰山+戈壁
+    - generic [ref=f1e90]: 上海
+    - generic [ref=f1e91]: 水网+桥梁+滩涂
+    - generic [ref=f1e93]: 南京
+    - generic [ref=f1e94]: 大江+丘陵+古都
+    - generic [ref=f1e96]: 福州
+    - generic [ref=f1e97]: 丘陵+江海
+    - generic [ref=f1e99]: 深圳
+    - generic [ref=f1e100]: 滨海+丘陵(教学局复用)
+    - generic [ref=f1e102]: 郑州
+    - generic [ref=f1e103]: 中原平原+黄河
+    - generic [ref=f1e105]: 长沙
+    - generic [ref=f1e106]: 江防+岳麓高地
+    - generic [ref=f1e108]: 成都
+    - generic [ref=f1e109]: 平原+水渠网
+    - generic [ref=f1e111]: 重庆
+    - generic [ref=f1e112]: 山城台地+两江
+  - generic [ref=f1e113]:
+    - generic [ref=f1e114]: 沈阳+哈尔滨
+    - generic [ref=f1e116]: 北京+呼和浩特
+    - generic [ref=f1e118]: 西安+太原
+    - generic [ref=f1e120]: 兰州+银川
+    - generic [ref=f1e122]: 成都+重庆
+    - generic [ref=f1e124]: 郑州+长沙
+    - generic [ref=f1e126]: 上海+南京
+    - generic [ref=f1e128]: 福州+深圳
+    - text: 纹理块=无主场景(雪山/森林/戈壁)
+  - generic [ref=f1e130]: 城对同色 = 同一阵营辖区 · 场景纹理 = 无主区域(雪山/森林/戈壁,不可交互) · 灰线 = 邻接道路(可断) · 小字 = L3 地形签名 原则:不接壤就不通,接壤了就必通;辖区=省份近似(西部大省已收窄,多出部分=场景)。
