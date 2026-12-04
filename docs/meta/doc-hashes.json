@@ -118,8 +118,8 @@
    "changedAt": "2026-10-25"
   },
   "docs/06-设计/00-总纲/AI决策专题开题.md": {
-   "hash": "817c8c78c0b9",
-   "changedAt": "2026-11-30"
+   "hash": "4fdbdf885da1",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/AI建造细则.md": {
    "hash": "196d31479c51",
@@ -142,16 +142,16 @@
    "changedAt": "2026-11-24"
   },
   "docs/06-设计/00-总纲/README.md": {
-   "hash": "2e54e7fc3172",
-   "changedAt": "2026-11-27"
+   "hash": "120e45c7486e",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/一期二期范围.md": {
    "hash": "6886bd7e4638",
    "changedAt": "2026-11-27"
   },
   "docs/06-设计/00-总纲/专题清单.md": {
-   "hash": "4732860d9dd6",
-   "changedAt": "2026-11-28"
+   "hash": "a1fbad6f9606",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/产品减法-政体与时代.md": {
    "hash": "0fadce2b288f",
@@ -266,20 +266,20 @@
    "changedAt": "2026-11-24"
   },
   "docs/06-设计/00-总纲/政策卡内容-经济.md": {
-   "hash": "6244f834fb83",
-   "changedAt": "2026-11-24"
+   "hash": "4a1d3f60ff90",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/政策卡内容-通用.md": {
    "hash": "a0aa82315206",
    "changedAt": "2026-11-27"
   },
   "docs/06-设计/00-总纲/政策卡内容专题.md": {
-   "hash": "a62a3983263f",
-   "changedAt": "2026-11-27"
+   "hash": "6ac160710c02",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/政策卡内容重塑专题.md": {
-   "hash": "2cbfab5d999b",
-   "changedAt": "2026-11-28"
+   "hash": "93095c6039ea",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/政策卡架构.md": {
    "hash": "075d8471f2bc",
@@ -290,40 +290,40 @@
    "changedAt": "2026-11-27"
   },
   "docs/06-设计/00-总纲/教学关卡设计.md": {
-   "hash": "70585cd2f192",
-   "changedAt": "2026-12-01"
+   "hash": "bd5897dfb88a",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/数值公式总纲.md": {
-   "hash": "43f620af8f1c",
-   "changedAt": "2026-11-27"
+   "hash": "4465709412b9",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/数值公式缺口清单.md": {
    "hash": "7d9f88f5a300",
    "changedAt": "2026-11-24"
   },
   "docs/06-设计/00-总纲/数值尺度重定-v22.md": {
-   "hash": "88b4a0ae3e54",
-   "changedAt": "2026-11-27"
+   "hash": "984698f7f359",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/数值设计总纲.md": {
-   "hash": "a55a8bec859a",
-   "changedAt": "2026-11-27"
+   "hash": "728ab15a72d7",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/文化输出算法.md": {
-   "hash": "ff5be49ddc80",
-   "changedAt": "2026-11-28"
+   "hash": "311f1581d6d9",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/文档权威源登记表.md": {
    "hash": "e930d9471e49",
    "changedAt": "2026-11-25"
   },
   "docs/06-设计/00-总纲/术语表.md": {
-   "hash": "31dbb08bddb8",
-   "changedAt": "2026-11-30"
+   "hash": "219c3107595d",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/模拟规范.md": {
-   "hash": "8cacae5304a2",
-   "changedAt": "2026-11-27"
+   "hash": "5d24c8f0dae0",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/游戏定位与范围.md": {
    "hash": "ff78456d09da",
@@ -334,24 +334,24 @@
    "changedAt": "2026-11-27"
   },
   "docs/06-设计/00-总纲/游戏模式与副本规划.md": {
-   "hash": "7d1b86b04f65",
-   "changedAt": "2026-12-01"
+   "hash": "63a48cc50ba4",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/环境系统.md": {
    "hash": "379759312de5",
    "changedAt": "2026-11-27"
   },
   "docs/06-设计/00-总纲/索引-公式.md": {
-   "hash": "72ee5f0fa447",
-   "changedAt": "2026-11-27"
+   "hash": "2e60753efb16",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/索引-决策.md": {
    "hash": "b5b2d4e5dc20",
    "changedAt": "2026-12-01"
   },
   "docs/06-设计/00-总纲/索引-参数.md": {
-   "hash": "5d4383515fd4",
-   "changedAt": "2026-11-28"
+   "hash": "857d5f663a85",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-总纲/胜利条件.md": {
    "hash": "9487dd2a5112",
@@ -406,20 +406,20 @@
    "changedAt": "2026-11-17"
   },
   "docs/06-设计/00-调研/政策卡游戏设计调研.md": {
-   "hash": "9215e3417a8f",
-   "changedAt": "2026-11-22"
+   "hash": "666c2fbe6988",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-调研/文化区游戏设计调研.md": {
    "hash": "d2652aedd44a",
    "changedAt": "2026-11-27"
   },
   "docs/06-设计/00-调研/消费力与民生关系调研.md": {
-   "hash": "5c74003ecd4e",
-   "changedAt": "2026-11-02"
+   "hash": "8befd682cb45",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-调研/消费欲望与消费信心调研.md": {
-   "hash": "4a50273dbeaa",
-   "changedAt": "2026-11-12"
+   "hash": "d9158f8b92d6",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-调研/消费池真实世界运作调研.md": {
    "hash": "db84afd07fc3",
@@ -438,8 +438,8 @@
    "changedAt": "2026-11-03"
   },
   "docs/06-设计/00-调研/空军编制与游戏先例调研.md": {
-   "hash": "4e12df7a7ac3",
-   "changedAt": "2026-11-10"
+   "hash": "164b120f7db3",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/00-调研/红警式建筑建造与地图调研.md": {
    "hash": "3f62faf49c14",
@@ -494,56 +494,56 @@
    "changedAt": "2026-11-24"
   },
   "docs/06-设计/02-武将/README.md": {
-   "hash": "1a92e68ccc31",
-   "changedAt": "2026-11-17"
+   "hash": "01314db6e3f4",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/02-武将/俘虏与处置.md": {
    "hash": "3d0f4cb0456b",
    "changedAt": "2026-11-17"
   },
   "docs/06-设计/02-武将/在野与招安.md": {
-   "hash": "022137b9e7fc",
-   "changedAt": "2026-11-30"
+   "hash": "8c602480fe16",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/02-武将/属性体系.md": {
    "hash": "2b52680d0603",
    "changedAt": "2026-11-25"
   },
   "docs/06-设计/02-武将/忠诚度.md": {
-   "hash": "f8d38f4ff259",
-   "changedAt": "2026-11-26"
+   "hash": "03cc268a87f5",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/02-武将/技能系统.md": {
    "hash": "ff1e63383e69",
    "changedAt": "2026-11-25"
   },
   "docs/06-设计/02-武将/武将专题开题.md": {
-   "hash": "0ae468488126",
-   "changedAt": "2026-11-27"
+   "hash": "9f8e74a55d45",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/02-武将/武将倾向特性池.md": {
-   "hash": "68d0012adf15",
-   "changedAt": "2026-11-25"
+   "hash": "d327749bc0e5",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/02-武将/武将名册.md": {
    "hash": "0d6165a58ccc",
    "changedAt": "2026-11-26"
   },
   "docs/06-设计/02-武将/武将数值基线-v0.md": {
-   "hash": "fece650ba56e",
-   "changedAt": "2026-11-27"
+   "hash": "80f49c96d2a4",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/02-武将/武将档案-v0.md": {
-   "hash": "d8ec662c323f",
-   "changedAt": "2026-11-25"
+   "hash": "a183810fe235",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/changelog.md": {
    "hash": "549fffebcfbe",
    "changedAt": "2026-11-24"
   },
   "docs/06-设计/03-内政/README.md": {
-   "hash": "d590274a2503",
-   "changedAt": "2026-11-27"
+   "hash": "5176930a9df3",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/人口与宜居度.md": {
    "hash": "583d0765ab4c",
@@ -554,24 +554,24 @@
    "changedAt": "2026-11-26"
   },
   "docs/06-设计/03-内政/人口数值表.md": {
-   "hash": "925ac96cfce4",
-   "changedAt": "2026-11-12"
+   "hash": "7122254c2303",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/人口税与土地价格.md": {
-   "hash": "0864f6321386",
-   "changedAt": "2026-11-30"
+   "hash": "c8489470612c",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/人口算法-v1.md": {
-   "hash": "b165a6f05c7b",
-   "changedAt": "2026-11-26"
+   "hash": "0667f1679636",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/人口算法-沙盘报告.md": {
    "hash": "121257151f68",
    "changedAt": "2026-10-29"
   },
   "docs/06-设计/03-内政/典藏专题开题.md": {
-   "hash": "7661f68c497f",
-   "changedAt": "2026-11-24"
+   "hash": "e8670ad81296",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/典藏文物池-CN候选.md": {
    "hash": "4fbd5829d5ed",
@@ -582,8 +582,8 @@
    "changedAt": "2026-11-05"
   },
   "docs/06-设计/03-内政/农业区数值.md": {
-   "hash": "7d1434b67522",
-   "changedAt": "2026-11-27"
+   "hash": "ffe0e84fad8b",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/区域与建筑.md": {
    "hash": "b129b62af459",
@@ -598,36 +598,36 @@
    "changedAt": "2026-11-06"
   },
   "docs/06-设计/03-内政/商业区开题.md": {
-   "hash": "996a97824b53",
-   "changedAt": "2026-11-24"
+   "hash": "79edee894f5f",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/学院区命名名池.md": {
    "hash": "8ecc7a9fc335",
    "changedAt": "2026-11-03"
   },
   "docs/06-设计/03-内政/学院区开题.md": {
-   "hash": "02ab21631a0c",
-   "changedAt": "2026-11-27"
+   "hash": "ee4fc7250053",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/工业区数值.md": {
-   "hash": "fa6e61dbb106",
-   "changedAt": "2026-11-22"
+   "hash": "02749c22379f",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/市政专题开题.md": {
    "hash": "deb1942afc65",
    "changedAt": "2026-11-27"
   },
   "docs/06-设计/03-内政/市政区命名名池.md": {
-   "hash": "665434d23443",
-   "changedAt": "2026-11-17"
+   "hash": "1c00b0f1b875",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/市政建筑数值.md": {
    "hash": "19553ad09b85",
    "changedAt": "2026-11-27"
   },
   "docs/06-设计/03-内政/建筑数值表.md": {
-   "hash": "549ebc43e465",
-   "changedAt": "2026-11-28"
+   "hash": "dbcebfa18f38",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/建筑目录清理单.md": {
    "hash": "02e8ef053749",
@@ -638,24 +638,24 @@
    "changedAt": "2026-11-05"
   },
   "docs/06-设计/03-内政/文化区开题.md": {
-   "hash": "e36b2967f27b",
-   "changedAt": "2026-11-28"
+   "hash": "68b287b4d5b1",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/文化区数值.md": {
-   "hash": "debd2eee7c06",
-   "changedAt": "2026-11-24"
+   "hash": "38fbcb0248b4",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/消费力专题.md": {
    "hash": "91ded759b44b",
    "changedAt": "2026-11-26"
   },
   "docs/06-设计/03-内政/监狱专题.md": {
-   "hash": "32e2b7ae5622",
-   "changedAt": "2026-11-26"
+   "hash": "b85e6ef66995",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/矿产与电网专题.md": {
-   "hash": "145d0cf97fa3",
-   "changedAt": "2026-11-27"
+   "hash": "ea855b5684c7",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/科技树.md": {
    "hash": "b26cb6c7f03f",
@@ -682,20 +682,20 @@
    "changedAt": "2026-11-12"
   },
   "docs/06-设计/03-内政/财政B12-收支失衡分析.md": {
-   "hash": "495dbcd7d6de",
-   "changedAt": "2026-11-25"
+   "hash": "cd5eeac854ed",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/财政收支全景.md": {
-   "hash": "db7b31fbb906",
-   "changedAt": "2026-11-28"
+   "hash": "e83aed08ba31",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/贸易最小规则.md": {
    "hash": "59631ad76eae",
    "changedAt": "2026-11-25"
   },
   "docs/06-设计/03-内政/资源体系.md": {
-   "hash": "998bc8cf74a5",
-   "changedAt": "2026-11-25"
+   "hash": "8cf70734a3b6",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/驻守与城态.md": {
    "hash": "915d536fefe2",
@@ -714,8 +714,8 @@
    "changedAt": "2026-11-28"
   },
   "docs/06-设计/04-军事/L3战斗场景.md": {
-   "hash": "d5f5fe83b443",
-   "changedAt": "2026-11-28"
+   "hash": "4557b7f27fbd",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/04-军事/L3战斗层开题.md": {
    "hash": "d70f7689a57c",
@@ -726,44 +726,44 @@
    "changedAt": "2026-11-27"
   },
   "docs/06-设计/04-军事/兵种与装备目录.md": {
-   "hash": "941a7e895f2f",
-   "changedAt": "2026-11-28"
+   "hash": "ea4dbf69183a",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/04-军事/兵种数值表.md": {
-   "hash": "404679d4adc4",
-   "changedAt": "2026-11-28"
+   "hash": "ae67a01017db",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/04-军事/兵种生产与兵工厂数值.md": {
-   "hash": "6f48b21883eb",
-   "changedAt": "2026-11-28"
+   "hash": "54d4dc313908",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/04-军事/内政战场联动.md": {
    "hash": "6f91b0fe18a2",
    "changedAt": "2026-11-28"
   },
   "docs/06-设计/04-军事/军事专题开题.md": {
-   "hash": "160961288f63",
-   "changedAt": "2026-11-28"
+   "hash": "33a3bbfe6e88",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/04-军事/军事建筑数值.md": {
-   "hash": "b918071ee4c7",
-   "changedAt": "2026-11-28"
+   "hash": "66d1c7f065eb",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/04-军事/战争延长对照-2026-11-13.md": {
    "hash": "b8fc02552911",
    "changedAt": "2026-11-13"
   },
   "docs/06-设计/04-军事/战斗总述.md": {
-   "hash": "a73f46d1f34f",
-   "changedAt": "2026-11-28"
+   "hash": "9f6ebfd10dbb",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/04-军事/战斗类型.md": {
    "hash": "9ef42114e96a",
    "changedAt": "2026-11-24"
   },
   "docs/06-设计/04-军事/操作与交互.md": {
-   "hash": "4589f7de2ab7",
-   "changedAt": "2026-11-24"
+   "hash": "c54d02dbca96",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/04-军事/间谍专题开题.md": {
    "hash": "485072a8cb23",
@@ -814,8 +814,8 @@
    "changedAt": "2026-11-26"
   },
   "docs/06-设计/06-事件/事件卡专题.md": {
-   "hash": "d9a2f66490c3",
-   "changedAt": "2026-11-27"
+   "hash": "7efcbd939e0b",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/06-事件/事件卡总表.md": {
    "hash": "33f19a5bbc20",
@@ -826,8 +826,8 @@
    "changedAt": "2026-11-10"
   },
   "docs/06-设计/06-事件/民生与消费事件.md": {
-   "hash": "0a41b16a87c0",
-   "changedAt": "2026-11-27"
+   "hash": "66d37712b05b",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/06-事件/起义.md": {
    "hash": "0c7b0a824e14",
@@ -854,8 +854,8 @@
    "changedAt": "2026-11-25"
   },
   "docs/06-设计/07-技术架构/L1界面与交互收集-2026-10-29.md": {
-   "hash": "69660cb6e564",
-   "changedAt": "2026-11-10"
+   "hash": "e19ed75fceeb",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/07-技术架构/README.md": {
    "hash": "97aada37498c",
@@ -874,8 +874,8 @@
    "changedAt": "2026-11-16"
   },
   "docs/06-设计/07-技术架构/指令总线与修改器.md": {
-   "hash": "179f51664b9d",
-   "changedAt": "2026-11-10"
+   "hash": "cff2af81cdd3",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/07-技术架构/架构总述.md": {
    "hash": "97fd6a0fd1bd",
@@ -946,8 +946,8 @@
    "changedAt": "2026-11-24"
   },
   "docs/08-百科/词条/军事.md": {
-   "hash": "c331be9b2c86",
-   "changedAt": "2026-11-28"
+   "hash": "5d50cd974831",
+   "changedAt": "2026-12-04"
   },
   "docs/08-百科/词条/城市与建筑.md": {
    "hash": "ff238627266d",
@@ -962,8 +962,8 @@
    "changedAt": "2026-11-27"
   },
   "docs/08-百科/词条/文化输出.md": {
-   "hash": "ca2946051fd2",
-   "changedAt": "2026-11-27"
+   "hash": "59d9410637c2",
+   "changedAt": "2026-12-04"
   },
   "docs/08-百科/词条/环境.md": {
    "hash": "7eb4fdd6e338",
@@ -994,8 +994,8 @@
    "changedAt": "2026-11-25"
   },
   "docs/06-设计/03-内政/财政B12-定稿.md": {
-   "hash": "277070ffa2db",
-   "changedAt": "2026-11-28"
+   "hash": "a3b3e3e6b99e",
+   "changedAt": "2026-12-04"
   },
   "docs/06-设计/03-内政/居民区专题.md": {
    "hash": "e7a7e4b4a7b0",
