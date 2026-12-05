@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>视觉母题方案 v2（按写实↔卡通 × 远古↔未来 重新定位）— 2026-12-05</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; padding:28px 32px 60px; background:#0d0d0f; color:#e8e4da;
+         font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  .lead { font-size:13px; color:#a8a294; margin:0 0 10px; max-width:1150px; line-height:1.75; }
+  .lead b { color:#e8e4da; }
+  .warn { font-size:12.5px; color:#d9a06a; background:#1c1711; border-left:3px solid #d9a06a;
+          padding:10px 14px; margin:0 0 22px; max-width:1120px; line-height:1.75; }
+  .warn b { color:#f0c89a; }
+  .quadwrap { display:flex; gap:26px; align-items:flex-start; margin:0 0 30px; flex-wrap:wrap; }
+  .quadbox { border:1px solid #2a2a2e; border-radius:6px; background:#131316; padding:14px; }
+  .quadbox h3 { font-size:14px; margin:0 0 10px; }
+  .quadnote { font-size:12.5px; color:#a8a294; line-height:1.8; max-width:520px; }
+  .quadnote b { color:#e8e4da; }
+  .quadnote .old { color:#d98a6a; }
+  .quadnote .new { color:#7fc9a0; }
+  .scheme { margin:0 0 30px; border:1px solid #2a2a2e; border-radius:6px; overflow:hidden; background:#131316; }
+  .scheme > header { padding:13px 20px; border-bottom:1px solid #2a2a2e; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .tag { font-size:12px; font-weight:700; padding:3px 9px; border-radius:3px; background:#e8e4da; color:#131316; letter-spacing:1px; }
+  .scheme h2 { font-size:18px; margin:0; }
+  .scheme .sub { font-size:13px; color:#a8a294; }
+  .scheme .keys { margin-left:auto; display:flex; gap:6px; }
+  .scheme .keys span { font-size:11px; padding:2px 8px; border:1px solid #3a3a40; border-radius:10px; color:#b8b2a6; }
+  .scheme svg { display:block; width:100%; height:auto; }
+  .verdict { padding:12px 20px; border-top:1px solid #2a2a2e; font-size:12.5px; color:#b8b2a6; line-height:1.8; }
+  .verdict b { color:#e8e4da; }
+  .verdict .risk { color:#d98a6a; }
+  .verdict .good { color:#7fc9a0; }
+  .err { padding:40px; color:#d98a6a; font-size:14px; }
+</style>
+</head>
+<body>
+<h1>视觉母题方案 v2 — 按「写实↔卡通」×「远古↔未来」重新定位</h1>
+<p class="lead">方法论来源：题材不能限制风格，风格在两个轴上量化定位。本项目题材实测=<b>现代都市 + 群雄割据</b>（现代城市名 / 核电·碳排放·信号基站 / 银行证交所 / 21 位真人武将 / CN·JP·KR·AU 现代国家），<b>不是古代三国</b>——三国志12 是玩法参考。故时代轴应偏右（现代~近未来）。</p>
+<div class="warn"><b>v1 的问题</b>：漆木金线 / 宣纸水墨 / 高饱和经典 / 新国风扁平 四套<b>全部落在「中国风 × 远古」同一格</b>，本质是同一格的四种配色——只在配色上探索，时代感与造型语言一步未动。v2 沿两轴拉开，且城盘不再是"城楼插画"（E=航拍实景 / F=节点符号 / G=天际线剪影+印章）。</div>
+
+<div class="quadwrap">
+  <div class="quadbox">
+    <h3>象限定位图（每套方案 5 个样张见下）</h3>
+    <div id="quad"></div>
+  </div>
+  <div class="quadnote">
+    <p><span class="old">● 橙点 = v1 四套</span>（全部挤在<b>左半边 = 远古</b>，且都偏中上）——这就是"AI 常用风格"的成因：在文化符号明确、易生成的格子里做配色变体。</p>
+    <p><span class="new">● 绿点 = v2 四套</span>（散在<b>右半边 = 现代/未来</b>，写实↔卡通跨度拉开）。</p>
+    <p><b>题材校准</b>：项目内容是现代城市 + 现代科技 + 真人武将，时代轴<b>应偏右</b>。v1 全在左侧属于<b>题材误判</b>（把玩法参考当成了题材）。</p>
+    <p><b>资产关联</b>：选 E → 现有 149 座写实 prefab + 14 张写实城盘<b>全部可用</b>（沉没成本回收）；选 F/G/H → 写实资产全部废弃。</p>
+  </div>
+</div>
+
+<div id="root"></div>
+<div id="err" class="err" style="display:none"></div>
+
+<script>
+"use strict";
+const W = 1560;
+
+/* ───────────── v2 方案（可执行规格） ───────────── */
+const SPECS = [
+{
+  id:"E", name:"卫星写实", sub:"写实 × 现代", motif:"真实地球 · 军事沙盘 · 航拍实景",
+  keys:["严肃","现代","军事"], quad:{x:0.74,y:0.84},
+  palette:[["深海","#0B2A47"],["陆","#3E5A4A"],["植被","#5A7A5A"],["沙","#A89878"],["阵营红","#C0392B"],["阵营蓝","#2E5FA8"],["阵营黄","#E0A82E"],["UI底","#121A24"]],
+  sea:["#0B2A47","#1A4A78"], wave:"#7FB4DC", waveOp:0.35,
+  land:"#3E5A4A", landTex:"#2E4638", neutral:"#56665A",
+  factions:["#C0392B","#2E5FA8","#E0A82E","#3E9A6A"],
+  stroke:"#FFFFFF", strokeW:1.3, dash:"", contour:false,
+  city:{style:"aerial", base:"#0E1620", body:"#8E9CA8", line:"#FFFFFF", roof:"#C8D4E0", glow:"#4FB3D9"},
+  ui:{bg:"#121A24", border:"#2E4258", bw:1.2, text:"#E4ECF2", sub:"#8A9CAA", btn:"#4FB3D9", btnText:"#0B1620", radius:3, head:"#18222E",
+      slot:["#C0392B","#E0A82E","#8E6FD8","#3E9A6A","#E4ECF2"]},
+  l2:{ground:"#3E5A4A", road:"#6A6A62", top:"#B8C4CC", left:"#8E9AA2", right:"#6A767E", roof:"#4A5A6A"},
+  verdict:"<b>定位</b>：右上（写实 × 现代）——最贴题材，且是<b>唯一能让现有写实资产全部复活</b>的方案：149 座写实 prefab、14 张写实城盘、卫星底图全部可用。<br><b>优势</b>：气质严肃现代，契合「现代架空政治策略 + 军事」；真实地形自带信息量（山脉/河流/城市群），L1 战略判断不靠抽象色块。<br><b>代价</b>：<span class='risk'>需要真美术资源</span>——高分辨率卫星/航拍底图 + 重做 14 张城盘（现有城盘缩到 48 单位成脏噪点团，须提高对比 + 加白色描边 + 深色底座）；写实风格对 UI 与 L3 单位的表现精度要求也最高。",
+},
+{
+  id:"F", name:"战术信息流", sub:"矢量 × 近未来", motif:"等高线地形 · 发光描边 · 城市即节点",
+  keys:["冷峻","精密","最独特"], quad:{x:0.88,y:0.66},
+  palette:[["底","#0A0F14"],["网格","#1A2630"],["主线","#3A6A7A"],["亮线","#5FD0E0"],["红","#FF5A4A"],["蓝","#4A9EFF"],["黄","#FFC93A"],["文本","#C8DCE6"]],
+  sea:["#080C11","#0E1620"], wave:"#1E3440", waveOp:0.7,
+  land:"#0E151C", landTex:"#16222C", neutral:"#121A22",
+  factions:["#FF5A4A","#4A9EFF","#FFC93A","#4ADE80"],
+  stroke:"#5FD0E0", strokeW:1.2, dash:"", contour:true,
+  city:{style:"node", base:"#0A0F14", body:"#5FD0E0", line:"#C8DCE6", roof:"#5FD0E0", glow:"#5FD0E0"},
+  ui:{bg:"#0A0F14", border:"#2A4A58", bw:1, text:"#C8DCE6", sub:"#6A8896", btn:"#5FD0E0", btnText:"#0A0F14", radius:1, head:"#0E1620",
+      slot:["#FF5A4A","#FFC93A","#A78BFA","#4ADE80","#C8DCE6"]},
+  l2:{ground:"#0E151C", road:"#1E3440", top:"#5FD0E0", left:"#3A6A7A", right:"#243E4A", roof:"#5FD0E0"},
+  verdict:"<b>定位</b>：右上偏中（精密矢量 × 近未来）——<b>四套中独特性最高</b>：不模仿任何一款游戏的插画语言，改用「军事指挥中心大屏 / 数据可视化」语言。<br><b>优势</b>：与本作<b>间谍 / 情报 / 外交 / 军力可见性</b>玩法天然契合（情报可视化就是这套语言的母语）；矢量 + 程序化生成友好，资产成本可控；深底 + 发光描边的对比度优于写实。<br><b>代价</b>：<span class='risk'>城盘无插画可能显得「不像游戏」</span>——建议城盘=节点 + 小型天际线线稿，兼顾识别与语言统一；与现有「等距 2.5D 摆建筑」的 L2 需要重新统一语言（建筑走线框 + 发光边）；<span class='risk'>149 座写实 prefab 与 14 张城盘全部废弃</span>。",
+},
+{
+  id:"G", name:"现代国潮", sub:"平面 × 现代", motif:"当代中国平面语言 · 传统纹样点缀",
+  keys:["辨识度","不复古","平面"], quad:{x:0.58,y:0.36},
+  palette:[["墨","#1A1A1E"],["朱","#D9442E"],["靛","#1E4E8C"],["金","#E8B23A"],["翠","#2E9E7A"],["米","#F2EAD8"],["灰","#8A8A92"],["深灰","#2A2A30"]],
+  sea:["#16202E","#1E3050"], wave:"#3A5A80", waveOp:0.4,
+  land:"#2A2A30", landTex:"#34343C", neutral:"#3A3A42",
+  factions:["#D9442E","#1E4E8C","#E8B23A","#2E9E7A"],
+  stroke:"#F2EAD8", strokeW:2, dash:"", contour:false,
+  city:{style:"skyline", base:"#D9442E", body:"#F2EAD8", line:"#1A1A1E", roof:"#1A1A1E", glow:"#E8B23A"},
+  ui:{bg:"#1A1A1E", border:"#E8B23A", bw:1.6, text:"#F2EAD8", sub:"#8A8A92", btn:"#D9442E", btnText:"#F2EAD8", radius:2, head:"#24242A",
+      slot:["#D9442E","#E8B23A","#8E6FD8","#2E9E7A","#F2EAD8"]},
+  l2:{ground:"#2A2A30", road:"#3A3A42", top:"#F2EAD8", left:"#C8C2B4", right:"#9A948A", roof:"#D9442E"},
+  verdict:"<b>定位</b>：右下偏中（平面 × 现代）——用<b>当代中国平面设计语言</b>（不是古代），传统符号只作纹样点缀（回纹边框 / 印章底座 / 朱红强调）。<br><b>优势</b>：<b>中国辨识度最高且不复古</b>，贴「国男志」的名字与题材；平面语言对低精度资产最宽容，量产成本低；与 v1 的漆木方案色系相近，UI 改动可控。<br><b>代价</b>：需要设计一套纹样系统（回纹/云纹/印章/边框）并保持克制——<span class='risk'>用多了会滑回国风手游套路</span>；城盘需重做（现代天际线剪影 + 印章底座）；写实资产不可用。",
+},
+{
+  id:"H", name:"都市卡通", sub:"卡通 × 现代", motif:"高饱和圆润 · 现代都市 · 明亮",
+  keys:["年轻","轻松","同质化风险"], quad:{x:0.80,y:0.12},
+  palette:[["深蓝紫","#1B1F3B"],["亮蓝","#4D7CFE"],["粉","#FF6B9D"],["黄","#FFC93A"],["绿","#3DDC97"],["白","#FFFFFF"],["灰","#6B7394"],["暗","#2A2F52"]],
+  sea:["#1B2A5C","#2E4A9C"], wave:"#7FA8FF", waveOp:0.4,
+  land:"#2A2F52", landTex:"#343A66", neutral:"#3A406A",
+  factions:["#FF6B9D","#4D7CFE","#FFC93A","#3DDC97"],
+  stroke:"#FFFFFF", strokeW:2.4, dash:"", contour:false,
+  city:{style:"skyline", base:"#FFC93A", body:"#FFFFFF", line:"#1B1F3B", roof:"#4D7CFE", glow:"#FFC93A"},
+  ui:{bg:"#1B1F3B", border:"#4D7CFE", bw:2, text:"#FFFFFF", sub:"#9AA3C8", btn:"#FFC93A", btnText:"#1B1F3B", radius:12, head:"#242A4E",
+      slot:["#FF6B9D","#FFC93A","#A78BFA","#3DDC97","#FFFFFF"]},
+  l2:{ground:"#2A2F52", road:"#3E4470", top:"#FFFFFF", left:"#D4D8EA", right:"#A8AED0", roof:"#FF6B9D"},
+  verdict:"<b>定位</b>：右下（卡通 × 现代）——<b>作为对照方案列出</b>。<br><b>优势</b>：资产成本最低、最易量产、明亮讨喜。<br><b>代价</b>：<span class='risk'>与题材气质冲突</span>——本作是严肃政治策略（战争/外交/间谍/监狱/处决），卡通化会削弱分量；<b>21 将是真人（学院群友）</b>，卡通化立绘与真人身份不适配；<span class='risk'>与市面手游高度同质化</span>，无自有辨识度。不建议作为母题，但若要「轻松版」可与 G 混合（国潮平面 + 卡通圆润）。",
+},
+];
+
+/* v1 旧方案定位（仅用于象限图对比） */
+const OLD = [
+  {id:"A",name:"漆木金线",x:0.20,y:0.62},
+  {id:"B",name:"宣纸水墨",x:0.24,y:0.42},
+  {id:"C",name:"高饱和经典",x:0.30,y:0.70},
+  {id:"D",name:"新国风扁平",x:0.34,y:0.30},
+];
+
+/* ───────────── 象限图 ───────────── */
+function drawQuad(){
+  const S=460, pad=44;
+  let o=`<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg"
+        font-family="'Microsoft YaHei','PingFang SC',sans-serif">`;
+  o+=`<rect width="${S}" height="${S}" fill="#16161a"/>`;
+  // 象限底色
+  o+=`<rect x="${pad}" y="${pad}" width="${(S-2*pad)/2}" height="${(S-2*pad)/2}" fill="#1b1b20"/>`;
+  o+=`<rect x="${S/2}" y="${pad}" width="${(S-2*pad)/2}" height="${(S-2*pad)/2}" fill="#17211d"/>`;
+  o+=`<rect x="${pad}" y="${S/2}" width="${(S-2*pad)/2}" height="${(S-2*pad)/2}" fill="#1b1b20"/>`;
+  o+=`<rect x="${S/2}" y="${S/2}" width="${(S-2*pad)/2}" height="${(S-2*pad)/2}" fill="#17211d"/>`;
+  o+=`<rect x="${pad}" y="${pad}" width="${S-2*pad}" height="${S-2*pad}" fill="none" stroke="#3a3a40"/>`;
+  o+=`<line x1="${S/2}" y1="${pad}" x2="${S/2}" y2="${S-pad}" stroke="#3a3a40" stroke-dasharray="4 4"/>`;
+  o+=`<line x1="${pad}" y1="${S/2}" x2="${S-pad}" y2="${S/2}" stroke="#3a3a40" stroke-dasharray="4 4"/>`;
+  // 轴标签
+  o+=`<text x="${S/2}" y="${pad-14}" text-anchor="middle" font-size="12" fill="#b8b2a6">写实 ↑</text>`;
+  o+=`<text x="${S/2}" y="${S-pad+22}" text-anchor="middle" font-size="12" fill="#b8b2a6">↓ 卡通</text>`;
+  o+=`<text x="${pad-8}" y="${S/2+4}" text-anchor="end" font-size="12" fill="#b8b2a6">远古</text>`;
+  o+=`<text x="${S-pad+8}" y="${S/2+4}" text-anchor="start" font-size="12" fill="#b8b2a6">未来</text>`;
+  const P=(x,y)=>[ pad + x*(S-2*pad), pad + (1-y)*(S-2*pad) ];
+  // v1 旧方案
+  OLD.forEach(p=>{
+    const [cx,cy]=P(p.x,p.y);
+    o+=`<circle cx="${cx}" cy="${cy}" r="5.5" fill="#d98a6a" fill-opacity="0.85"/>`;
+    o+=`<text x="${cx}" y="${cy-11}" text-anchor="middle" font-size="10.5" fill="#d98a6a">${p.id} ${p.name}</text>`;
+  });
+  // v2 新方案
+  SPECS.forEach(s=>{
+    const [cx,cy]=P(s.quad.x,s.quad.y);
+    o+=`<circle cx="${cx}" cy="${cy}" r="7" fill="#7fc9a0"/>`;
+    o+=`<circle cx="${cx}" cy="${cy}" r="11" fill="none" stroke="#7fc9a0" stroke-opacity="0.5"/>`;
+    o+=`<text x="${cx}" y="${cy+24}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7fc9a0">${s.id} ${s.name}</text>`;
+  });
+  // 题材带（现代~近未来）
+  o+=`<rect x="${pad+0.56*(S-2*pad)}" y="${pad}" width="${0.40*(S-2*pad)}" height="${S-2*pad}"
+       fill="#e8b23a" fill-opacity="0.06" stroke="#e8b23a" stroke-opacity="0.35" stroke-dasharray="6 4"/>`;
+  o+=`<text x="${pad+0.76*(S-2*pad)}" y="${pad+16}" text-anchor="middle" font-size="10.5" fill="#e8b23a">本作题材带（现代~近未来）</text>`;
+  o+=`</svg>`;
+  return o;
+}
+
+/* ───────────── 城盘图标（5 种风格） ───────────── */
+function drawCity(s,cx,cy,r){
+  const c=s.city, k=r/40;
+  let o=`<g transform="translate(${cx},${cy}) scale(${k})">`;
+  if(c.style==="aerial"){
+    // 航拍实景：深色底座 + 城市体块群 + 白描边
+    o+=`<ellipse cx="0" cy="30" rx="35" ry="8" fill="${c.base}" fill-opacity="0.95"/>`;
+    o+=`<path d="M-28,26 L-28,8 L-20,8 L-20,-2 L-12,-2 L-12,-10 L-4,-10 L-4,-20 L6,-20 L6,-12 L14,-12 L14,-4 L22,-4 L22,6 L28,6 L28,26 Z"
+         fill="${c.body}" stroke="${c.line}" stroke-width="2" stroke-linejoin="round"/>`;
+    o+=`<path d="M-20,8 L-12,8 L-12,-2 L-4,-2 L-4,-10 L6,-10 L6,-12 L14,-12 L14,-4 L22,-4 L22,6 L28,6 L28,26 L-20,26 Z"
+         fill="#000" fill-opacity="0.18"/>`;
+    o+=`<rect x="-4" y="-20" width="10" height="46" fill="${c.roof}" fill-opacity="0.5"/>`;
+    o+=`<circle cx="0" cy="-26" r="3" fill="${c.glow}"/>`;
+  } else if(c.style==="node"){
+    // 节点符号：同心圆 + 十字准星 + 脉冲
+    o+=`<circle cx="0" cy="0" r="30" fill="${c.base}" fill-opacity="0.9"/>`;
+    o+=`<circle cx="0" cy="0" r="26" fill="none" stroke="${c.body}" stroke-opacity="0.45" stroke-width="1.6"/>`;
+    o+=`<circle cx="0" cy="0" r="17" fill="none" stroke="${c.body}" stroke-width="2"/>`;
+    o+=`<circle cx="0" cy="0" r="7" fill="${c.body}"/>`;
+    o+=`<path d="M0,-34 L0,-22 M0,22 L0,34 M-34,0 L-22,0 M22,0 L34,0" stroke="${c.line}" stroke-width="2"/>`;
+    o+=`<circle cx="0" cy="0" r="34" fill="none" stroke="${c.glow}" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 5"/>`;
+  } else if(c.style==="skyline"){
+    // 现代天际线剪影 + 印章底座
+    o+=`<rect x="-30" y="22" width="60" height="8" fill="${c.base}"/>`;
+    o+=`<path d="M-28,22 L-28,4 L-21,4 L-21,-6 L-14,-6 L-14,-16 L-7,-16 L-7,-26 L0,-26 L0,-14 L7,-14 L7,-8 L14,-8 L14,0 L21,0 L21,8 L28,8 L28,22 Z"
+         fill="${c.body}" stroke="${c.line}" stroke-width="2" stroke-linejoin="round"/>`;
+    o+=`<rect x="-7" y="-26" width="7" height="48" fill="${c.roof}" fill-opacity="0.28"/>`;
+    o+=`<rect x="-24" y="10" width="6" height="6" fill="${c.line}" fill-opacity="0.5"/>`;
+    o+=`<rect x="10" y="6" width="6" height="6" fill="${c.line}" fill-opacity="0.5"/>`;
+  } else if(c.style==="silhouette"){
+    o+=`<ellipse cx="0" cy="30" rx="34" ry="8" fill="${c.base}" fill-opacity="0.95"/>`;
+    o+=`<path d="M-26,26 L-26,2 L-30,2 L-30,-4 L-18,-4 L-18,2 L-10,2 L-10,-8 L-22,-8 L-6,-24 L10,-24 L26,-8 L10,-8 L10,2 L18,2 L18,-4 L30,-4 L30,2 L26,2 L26,26 Z"
+         fill="${c.body}" stroke="${c.line}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    o+=`<path d="M-7,26 L-7,14 a7,7 0 0 1 14,0 L7,26 Z" fill="${c.base}"/>`;
+  } else {
+    o+=`<path d="M-26,26 L-26,2 L-10,2 L-10,-8 L-22,-8 L-6,-24 L10,-24 L26,-8 L10,-8 L10,2 L26,2 L26,26 Z"
+         fill="${c.body}" stroke="${c.line}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    o+=`<path d="M-7,26 L-7,14 a7,7 0 0 1 14,0 L7,26 Z" fill="none" stroke="${c.line}" stroke-width="2.2"/>`;
+    o+=`<circle cx="0" cy="-30" r="4.5" fill="${c.base}"/>`;
+  }
+  o+=`</g>`;
+  return o;
+}
+
+/* ───────────── L1 样张 ───────────── */
+function drawL1(s){
+  const w=460,h=330;
+  const blocks=[
+    {f:0,pts:"0,0 150,0 165,72 118,96 60,88 0,104"},
+    {f:1,pts:"150,0 262,0 250,58 198,74 165,72"},
+    {f:2,pts:"262,0 372,0 356,70 300,84 250,58"},
+    {f:3,pts:"0,104 60,88 118,96 140,150 88,186 0,180"},
+    {f:0,pts:"118,96 165,72 198,74 214,128 168,158 140,150"},
+    {f:1,pts:"198,74 250,58 300,84 316,140 262,168 214,128"},
+    {f:2,pts:"300,84 356,70 372,0 460,0 460,120 388,148 316,140"},
+    {f:-1,pts:"0,180 88,186 140,150 168,158 214,128 262,168 316,140 388,148 460,120 460,152 388,180 316,172 262,200 214,160 168,190 140,182 88,218 0,212"},
+  ];
+  const cities=[
+    {x:76,y:46,n:"北京"},{x:312,y:40,n:"首尔"},{x:186,y:118,n:"上海"},
+    {x:340,y:112,n:"东京"},{x:66,y:150,n:"深圳"},{x:262,y:150,n:"台北"},
+  ];
+  let o=`<g>`;
+  o+=`<defs><linearGradient id="sea${s.id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${s.sea[0]}"/><stop offset="1" stop-color="${s.sea[1]}"/></linearGradient>
+      <clipPath id="clip${s.id}"><rect x="0" y="0" width="${w}" height="${h}"/></clipPath></defs>`;
+  o+=`<rect width="${w}" height="${h}" fill="url(#sea${s.id})"/>`;
+  o+=`<g clip-path="url(#clip${s.id})">`;
+  for(let i=0;i<9;i++){
+    const yy=18+i*36;
+    o+=`<path d="M-10,${yy} q26,-7 52,0 t52,0 t52,0 t52,0 t52,0 t52,0 t52,0 t52,0 t52,0"
+         fill="none" stroke="${s.wave}" stroke-opacity="${s.waveOp}" stroke-width="1.2"/>`;
+  }
+  blocks.forEach(b=>{
+    const fill = b.f<0 ? s.neutral : s.factions[b.f];
+    o+=`<polygon points="${b.pts}" fill="${fill}" fill-opacity="${b.f<0?1:0.9}"
+         stroke="${s.stroke}" stroke-width="${s.strokeW}" ${s.dash?`stroke-dasharray="${s.dash}"`:""}
+         stroke-linejoin="round"/>`;
+  });
+  if(s.contour){
+    [[120,110,1.5,1.0],[330,80,1.2,0.8],[90,170,1.0,0.6]].forEach(c=>{
+      for(let i=1;i<=5;i++){
+        o+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${i*11*c[2]}" ry="${i*9*c[3]}"
+             fill="none" stroke="${s.wave}" stroke-opacity="${0.75-i*0.09}" stroke-width="1"/>`;
+      }
+    });
+  } else {
+    [[52,60],[230,30],[318,96],[132,172],[300,196],[404,60]].forEach(p=>{
+      o+=`<path d="M${p[0]-16},${p[1]+10} l10,-16 l8,10 l7,-13 l11,19 z" fill="${s.landTex}" fill-opacity="0.6"/>`;
+    });
+  }
+  if(s.id==="F"){
+    for(let i=0;i<=8;i++){
+      o+=`<line x1="${i*58}" y1="0" x2="${i*58}" y2="${h}" stroke="${s.wave}" stroke-opacity="0.3" stroke-width="1"/>`;
+      o+=`<line x1="0" y1="${i*42}" x2="${w}" y2="${i*42}" stroke="${s.wave}" stroke-opacity="0.3" stroke-width="1"/>`;
+    }
+  }
+  o+=`</g>`;
+  o+=`<path d="M186,118 Q300,210 262,150" fill="none" stroke="${s.stroke}" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="4 4"/>`;
+  o+=`<path d="M312,40 Q352,80 340,112" fill="none" stroke="${s.stroke}" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="4 4"/>`;
+  cities.forEach(c=>{
+    o+=drawCity(s, c.x, c.y, 15);
+    o+=`<text x="${c.x}" y="${c.y+30}" text-anchor="middle" font-size="11.5" font-weight="600"
+         fill="${s.ui.text}" stroke="${s.ui.bg}" stroke-width="3" paint-order="stroke">${c.n}</text>`;
+  });
+  o+=`<rect width="${w}" height="${h}" fill="none" stroke="${s.stroke}" stroke-opacity="0.35" stroke-width="1"/>`;
+  o+=`</g>`;
+  return {svg:o,w,h};
+}
+
+/* ───────────── UI 面板 ───────────── */
+function drawUI(s){
+  const u=s.ui, w=620,h=196;
+  let o=`<g>`;
+  o+=`<rect x="0" y="0" width="${w}" height="${h}" rx="${u.radius}" fill="${u.bg}" stroke="${u.border}" stroke-width="${u.bw}"/>`;
+  o+=`<rect x="0" y="0" width="${w}" height="34" rx="${u.radius}" fill="${u.head}"/>`;
+  o+=`<rect x="0" y="${34-u.radius}" width="${w}" height="${u.radius}" fill="${u.head}"/>`;
+  o+=`<text x="16" y="23" font-size="14" font-weight="700" fill="${u.text}">政策 · 五槽统一池</text>`;
+  o+=`<text x="${w-16}" y="23" text-anchor="end" font-size="12" fill="${u.sub}">52 张 · 冷却 t1-t2-t3</text>`;
+  o+=`<line x1="0" y1="34" x2="${w}" y2="34" stroke="${u.border}" stroke-width="${u.bw}" stroke-opacity="0.6"/>`;
+  ["军","经","文","外","通"].forEach((n,i)=>{
+    const x=18+i*72;
+    o+=`<rect x="${x}" y="52" width="60" height="62" rx="${u.radius}" fill="none" stroke="${u.border}" stroke-width="1" stroke-opacity="0.5"/>`;
+    o+=`<rect x="${x}" y="52" width="60" height="4" fill="${u.slot[i]}"/>`;
+    o+=`<text x="${x+30}" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="${u.slot[i]}">${n}</text>`;
+    o+=`<rect x="${x+8}" y="92" width="44" height="14" rx="2" fill="${u.slot[i]}" fill-opacity="0.22"/>`;
+  });
+  o+=`<text x="396" y="66" font-size="12.5" fill="${u.text}">装卡免费 · 冷却内改动 100 财/槽</text>`;
+  o+=`<text x="396" y="86" font-size="12" fill="${u.sub}">期满免费 · 解锁只科技/事件</text>`;
+  o+=`<rect x="396" y="104" width="96" height="30" rx="${u.radius}" fill="${u.btn}"/>`;
+  o+=`<text x="444" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="${u.btnText}">确认</text>`;
+  o+=`<rect x="504" y="104" width="96" height="30" rx="${u.radius}" fill="none" stroke="${u.border}" stroke-width="1.2"/>`;
+  o+=`<text x="552" y="124" text-anchor="middle" font-size="13" fill="${u.text}">重置</text>`;
+  o+=`<text x="18" y="172" font-size="11.5" fill="${u.sub}">主体 14px · 次要 12px · 圆角 ${u.radius}px · 边框 ${u.bw}px</text>`;
+  o+=`<line x1="18" y1="152" x2="${w-18}" y2="152" stroke="${u.border}" stroke-opacity="0.25"/>`;
+  o+=`</g>`;
+  return {svg:o,w,h};
+}
+
+/* ───────────── L2 等距体块 ───────────── */
+function drawL2(s){
+  const g=s.l2, w=250,h=150;
+  const iso=(x,y,z)=>[ (x-y)*0.866, (x+y)*0.5 - z ];
+  const box=(x,y,bw,bd,bh)=>{
+    const p0=iso(x,y,0),p1=iso(x+bw,y,0),p2=iso(x+bw,y+bd,0);
+    const t0=iso(x,y,bh),t1=iso(x+bw,y,bh),t2=iso(x+bw,y+bd,bh),t3=iso(x,y+bd,bh);
+    const pt=a=>a.map(v=>v[0].toFixed(1)+","+v[1].toFixed(1)).join(" ");
+    return `<polygon points="${pt([p0,p1,t1,t0])}" fill="${g.left}"/>`+
+           `<polygon points="${pt([p1,p2,t2,t1])}" fill="${g.right}"/>`+
+           `<polygon points="${pt([t0,t1,t2,t3])}" fill="${g.top}"/>`;
+  };
+  let o=`<g>`;
+  o+=`<rect width="${w}" height="${h}" fill="${g.ground}"/>`;
+  o+=`<path d="M0,96 L250,52" stroke="${g.road}" stroke-width="7" fill="none"/>`;
+  o+=`<path d="M118,0 L150,150" stroke="${g.road}" stroke-width="7" fill="none"/>`;
+  o+=box(30,30,26,26,34);
+  o+=box(74,26,20,20,52);
+  o+=box(40,74,30,22,22);
+  o+=box(96,70,22,26,40);
+  o+=box(150,34,26,24,28);
+  o+=`<path d="M74,26 l10,-6 l10,6" fill="none" stroke="${g.roof}" stroke-width="2"/>`;
+  o+=`<path d="M96,70 l11,-6 l11,6" fill="none" stroke="${g.roof}" stroke-width="2"/>`;
+  o+=`</g>`;
+  return {svg:o,w,h};
+}
+
+/* ───────────── 组装 ───────────── */
+function render(s){
+  const l1=drawL1(s), ui=drawUI(s), l2=drawL2(s);
+  const H=470;
+  let o=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">`;
+  o+=`<text x="20" y="24" font-size="12" fill="#8a8377">① 色板</text>`;
+  s.palette.forEach((p,i)=>{
+    const col=i%4, row=Math.floor(i/4), x=20+col*96, y=38+row*58;
+    o+=`<rect x="${x}" y="${y}" width="86" height="30" fill="${p[1]}" stroke="#3a3a40" stroke-width="1"/>`;
+    o+=`<text x="${x}" y="${y+44}" font-size="11" fill="#b8b2a6">${p[0]}</text>`;
+    o+=`<text x="${x}" y="${y+57}" font-size="10" fill="#6a655c" font-family="monospace">${p[1]}</text>`;
+  });
+  o+=`<text x="20" y="186" font-size="12" fill="#8a8377">母题</text>`;
+  o+=`<text x="20" y="206" font-size="14" font-weight="700" fill="#e8e4da">${s.motif}</text>`;
+  o+=`<text x="20" y="232" font-size="11.5" fill="#8a8377">描边 ${s.stroke} · ${s.strokeW}px</text>`;
+  o+=`<text x="20" y="250" font-size="11.5" fill="#8a8377">海面 ${s.sea[0]} → ${s.sea[1]} 渐变 + 波纹</text>`;
+  o+=`<text x="20" y="268" font-size="11.5" fill="#8a8377">地形 ${s.contour?"等高线矢量":"山脉示意"}</text>`;
+  o+=`<text x="20" y="296" font-size="11.5" fill="#7fc9a0">象限 x=${s.quad.x}（远古→未来） y=${s.quad.y}（卡通→写实）</text>`;
+  o+=`<text x="440" y="24" font-size="12" fill="#8a8377">② L1 地块样张（同一张教学盘）</text>`;
+  o+=`<g transform="translate(440,36)">${l1.svg}</g>`;
+  o+=`<text x="930" y="24" font-size="12" fill="#8a8377">③ 城盘图标（放大版 / 48 / 32 / 20 世界单位）</text>`;
+  o+=`<g transform="translate(930,36)">${drawCity(s,52,58,46)}${drawCity(s,150,60,26)}${drawCity(s,210,62,18)}${drawCity(s,252,63,12)}</g>`;
+  o+=`<text x="930" y="152" font-size="11" fill="#8a8377">风格：${
+    {aerial:"航拍实景体块 + 白描边 + 深色底座",node:"节点符号（同心圆 + 十字准星 + 脉冲环）",skyline:"现代天际线剪影 + 印章底座"}[s.city.style]}</text>`;
+  o+=`<text x="1210" y="24" font-size="12" fill="#8a8377">⑤ L2 等距体块</text>`;
+  o+=`<g transform="translate(1210,36)">${l2.svg}</g>`;
+  o+=`<text x="930" y="212" font-size="12" fill="#8a8377">④ UI 面板（含五槽色）</text>`;
+  o+=`<g transform="translate(930,224)">${ui.svg}</g>`;
+  o+=`</svg>`;
+  return o;
+}
+
+try{
+  document.getElementById("quad").innerHTML = drawQuad();
+  const root=document.getElementById("root");
+  SPECS.forEach(s=>{
+    const el=document.createElement("section");
+    el.className="scheme";
+    el.innerHTML =
+      `<header><span class="tag">方案 ${s.id}</span><h2>${s.name}</h2>` +
+      `<span class="sub">${s.sub}</span>` +
+      `<span class="keys">${s.keys.map(k=>`<span>${k}</span>`).join("")}</span></header>` +
+      render(s) +
+      `<div class="verdict">${s.verdict}</div>`;
+    root.appendChild(el);
+  });
+}catch(e){
+  const box=document.getElementById("err");
+  box.style.display="block";
+  box.textContent="渲染失败："+e.message;
+}
+</script>
+</body>
+</html>
