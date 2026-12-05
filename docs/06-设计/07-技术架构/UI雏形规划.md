@@ -40,6 +40,7 @@
 
 ## 技术基线（R18 ADR-009 起）
 
-- **Unity 2022.3.62f3c1 LTS 中国版 + URP**（L1 2D Renderer / L2 3D Universal Renderer，2026-11-12 院长定）；UI 用 uGUI（运行时程序化构建，见 `L1MapBuilder`），数据走 `Assets/_Project/Data/*.json`；
+- **Unity 2022.3.62f3c1 LTS 中国版 + URP**（L1 2D Renderer / L2 3D Universal Renderer，2026-11-12 院长定）；数据走 `Assets/_Project/Data/*.json`；
+- **⚠️ UI 技术基线校正（2026-12-05）**：本节原写「UI 用 uGUI」**与实现漂移**——实际 8 个面板（Construction/Policy/Mineral/SavePicker/Prison 等）**全部 IMGUI**，`L1MapBuilder` 内运行时程序化构建的也是 IMGUI（`UiWidgets` 52 处 `GUI.`/`GUILayout.` 调用）。uGUI 控件库与皮肤属 [模块划分总纲](../00-总纲/模块划分总纲.md) **M20**，**待视觉母题定稿后落地**；现状登记见 [占位登记表 P-43](../../04-技术笔记/占位与临时实现登记表.md)。
 - L1 大地图=离线烘焙大纹理 + 运行时 Sprite/航路/标签叠放；
 - Web 雏形（`poc/guonanzhi-ui/`，Vue UMD）已归档主仓，只作交互与信息密度参考，**不再作为正式技术基线**。
