@@ -73,3 +73,15 @@
 2. 禁止全量加载所有设计文档；changelog/bug-log 只读顶部索引
 3. AI 会话产出：代码进 Assets/_Project，文档进 docs/，过程件进 tmp/，别处不放
 4. **AI 友好开发规范**（[docs/04-技术笔记/AI友好开发规范.md](docs/04-技术笔记/AI友好开发规范.md)）：**数值外置数据文件一条一行**（改值只改 1 行，禁整块替换）；**落点加 `@hook:<key>` 标记**（grep 定位，禁通读大文件）；**文档顶部 ≤12 行 AI 摘要块**；**模拟盘输出 `[ASSERT] PASS/FAIL`**（只看结论行）；阈值=数据 400/代码 600/文档 600 行、单次读 150 行、单次任务 3 文件；**验证类任务首盘只出数据+待裁清单，不预写方案**
+
+## 多 agent 与算力纪律（2026-12-11 同步自 person 仓）
+
+> 跨仓统一规则；完整角色矩阵与事故依据见 person 仓 `personal/misc/compute/ai-compute.md` 第四节与 `AGENTS.md` 第 10 节第 13 条。修订登记见本仓 `.ai/agents-changelog.md`。
+
+1. **Kimi 铁律**：Kimi（k3.1-pro / kimi-code 任意通道）永远不得作为调研、编码施工、文档执行等任务的子 agent，只允许作为验收子 agent（`reviewer-kimi`）；主 agent 自身为 Kimi 时连 `reviewer-kimi` 也不得派，改用 `reviewer-minimax`。
+2. **同模型回避铁律**：永远不要派出与自身（主 agent）相等模型的 agent，无例外。派发前先确认自身模型标识，再核对目标定义的 `model`；相同则改派。
+3. **角色位**：调研走 `researcher-xing`（Xing4.1-Preview），失败/限速改 `researcher-longcat`（LongCat-2.5）；编码走 `coder-xing` → `coder-longcat` → `coder-mimo` → `coder-deepseek`（主 agent 与链上某位同模型时跳过该位）；验收走 `reviewer-kimi` / `reviewer-minimax`，主 agent 与验收位必须异构。
+4. **内置类型禁令**：`general-purpose` / `Explore` 无自定义 frontmatter，继承"派发时"的主 agent 模型，天然违反第 2 条铁律——禁止用于调研、编码、长文档执行等多轮任务，只允许 ≤2 轮的极短问答。
+5. **派发前三问**：① 目标类型是否绑定了与主 agent 不同的模型？② 任务预计是否 >5 轮？③ 并发数 × 预估 token 是否超出该 provider 余额/窗口？任一不满足则拒派或改派。
+6. **量化红线**：Kimi 5h 窗口 ≈1M tokens、月池 ≈12.5M（含缓存读）；三路并行调研 10 分钟即可消耗 ≈1.6M，足以在一小时内见底。
+7. **跨机注意**：子 agent 定义中的 provider id 是机器本地标识（如 `new-provider`/`6f23a775-…`）；另一台机器拉取后若启动报 `provider-not-found`，须按本机 ListModels 核对并改 id。

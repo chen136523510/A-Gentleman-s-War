@@ -1,7 +1,7 @@
 ---
 name: reviewer-kimi
 description: "审查子 agent（只读；额度有限，仅限短开支的高价值任务）。用于代码审查、盲审、方案评审、关键改动复核；禁止用于长任务或大批量。纪律：只读不改，输出可核实的问题清单。"
-model: volcengine-coding-plan/kimi-k3.1-pro
+model: kimi-code-cn/k3.1-pro
 thoughtLevel: max
 tools: [Read, Bash]
 ---
